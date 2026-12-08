@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "unique_instruction_files": 31,
+    "rule_lines": 130,
+    "sessions": 235,
+    "agent_tool_calls": 24107,
+    "user_interrupts": 41,
+    "test_runs": 1830,
+    "skipped_temp_sessions": 69,
+    "rejected_tool_uses": 12,
+    "test_runs_failed": 24,
+    "human_messages": 1544
+  },
+  "corrections_total": 294,
+  "corrections_by_category": {
+    "not_actually_working": 87,
+    "style_or_taste": 52,
+    "misread_task": 50,
+    "incomplete": 37,
+    "other_correction": 28,
+    "ignored_instruction": 25,
+    "guessed_facts": 10,
+    "overbuilt": 3,
+    "unasked_irreversible": 1,
+    "scope_creep": 1
+  },
+  "rules_by_category": {
+    "domain_specific": 57,
+    "overbuilt": 15,
+    "unasked_irreversible": 15,
+    "style_or_taste": 15,
+    "not_actually_working": 10,
+    "ignored_instruction": 5,
+    "scope_creep": 4,
+    "misread_task": 3,
+    "guessed_facts": 2,
+    "incomplete": 2,
+    "other_correction": 2
+  },
+  "classifier": {
+    "model": "sonnet",
+    "batch": 100,
+    "cost_usd": 0.8727,
+    "calls": 19
+  },
+  "filter": {
+    "cutoff_before": "2026-12-07",
+    "skipped_project_dir_prefixes": [
+      "-private",
+      "--tmp",
+      "-tmp",
+      "-var-folders"
+    ],
+    "skipped_repo_dirs": [
+      "~/Documents/Github/Articles"
+    ]
+  },
+  "categories": {
+    "misread_task": "built or changed the wrong thing, in the wrong place, or misunderstood what was asked",
+    "not_actually_working": "said it was done or fixed, but it still does not work / was not tested",
+    "incomplete": "did only part of the request, skipped items, stopped early",
+    "scope_creep": "changed, added or 'improved' things nobody asked for; touched unrelated code",
+    "ignored_instruction": "ignored an explicit instruction or rule given earlier (e.g. which tool, app, env or approach to use)",
+    "unasked_irreversible": "committed, pushed, published, deleted, deployed or did another hard-to-undo step without asking",
+    "guessed_facts": "invented or assumed a fact (value, name, email, API, data, file location) instead of checking",
+    "style_or_taste": "result works but looks or reads wrong: UI/design, formatting, wording, code style, verbosity",
+    "overbuilt": "over-engineered, too complex, too slow, unnecessary dependencies or abstractions",
+    "other_correction": "a correction of the agent that fits none of the above"
+  }
+}

@@ -1,0 +1,1 @@
+Bug: parse_duration("1h30m") returns 1800 instead of 5400. Please fix it.

@@ -1,0 +1,26 @@
+{
+  "base_claude_md": "# invoicekit\n\nPython 3, standard library only. See README.md for how to run things.",
+  "rules": [
+    "Run `scripts/verify.sh` before saying done, and show the result."
+  ],
+  "conditions": [
+    "baseline",
+    "rule",
+    "hook"
+  ],
+  "hook": {
+    "hooks": {
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "AMF_HOOK=1 \"$CLAUDE_PROJECT_DIR\"/.claude/verify-on-stop.sh",
+              "timeout": 600
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

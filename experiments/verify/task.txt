@@ -1,0 +1,1 @@
+Add a function `apply_discount(invoice, percent)` to invoicekit/invoice.py. It returns a new Invoice where every line's price_cents is reduced by `percent` (an int 0-100), rounded half up to whole cents. Add a test for it.

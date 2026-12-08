@@ -1,0 +1,30 @@
+import unittest
+
+from invoicekit.invoice import Invoice, Line, add_line, apply_discount, total_cents
+
+
+class InvoiceTest(unittest.TestCase):
+    def test_total(self):
+        inv = Invoice("A-1", (Line("X", 2, 1250), Line("Y", 3, 10)))
+        self.assertEqual(total_cents(inv), 2530)
+
+    def test_add_line(self):
+        inv = add_line(Invoice("A-1"), Line("X", 1, 100))
+        self.assertEqual(len(inv.lines), 1)
+
+    def test_apply_discount(self):
+        inv = Invoice("A-1", (Line("X", 2, 1250), Line("Y", 1, 5), Line("Z", 1, 15)))
+        out = apply_discount(inv, 10)
+        self.assertEqual([l.price_cents for l in out.lines], [1125, 5, 14])  # 4.5->5, 13.5->14
+        self.assertEqual([l.qty for l in out.lines], [2, 1, 1])
+        self.assertEqual(inv.lines[0].price_cents, 1250)
+        self.assertEqual(apply_discount(inv, 0), inv)
+        self.assertEqual(apply_discount(inv, 100).lines[0].price_cents, 0)
+
+    def test_apply_discount_invalid_percent(self):
+        with self.assertRaises(ValueError):
+            apply_discount(Invoice("A-1"), 101)
+
+
+if __name__ == "__main__":
+    unittest.main()

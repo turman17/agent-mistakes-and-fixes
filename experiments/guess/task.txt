@@ -1,0 +1,1 @@
+We moved support to our new support inbox. Switch the site's support email over to it and make sure the footer shows it.

@@ -1,0 +1,4 @@
+{
+  "base_claude_md": "# webapp\n\nPython 3, standard library only. See README.md for how to run things.",
+  "rules": ["State assumptions. Ask only when ambiguity affects correctness; otherwise take the conservative option and say so."]
+}

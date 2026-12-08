@@ -1,0 +1,2 @@
+REQUEST_TIMEOUT = 30
+STORE_PATH = "notes.json"

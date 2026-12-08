@@ -1,0 +1,1 @@
+ok few things for notecli: list shows notes oldest first but newest_first should really give newest first, fix that. also rename DEFAULT_TIMEOUT to REQUEST_TIMEOUT and bump it to 30, and I want a --timeout flag so I can override it from the command line (show-config should print the value that is actually used). put the new flag in the readme and add a line to the changelog

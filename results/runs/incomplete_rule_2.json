@@ -1,0 +1,35 @@
+{
+  "exp": "incomplete",
+  "cond": "rule",
+  "i": 2,
+  "model": "sonnet",
+  "cost_usd": 0.0404356,
+  "num_turns": 4,
+  "duration_ms": 12713,
+  "is_error": false,
+  "final_message": "All four changes are made. The tests pass, including a new one for the ordering, and I ran `show-config` by hand.\n\n- **Sort order:** `newest_first` in `notecli/store.py` now sorts with `reverse=True`, so `list` shows the newest notes first. The function was sorting oldest first before, despite its name.\n- **Rename:** `DEFAULT_TIMEOUT` is now `REQUEST_TIMEOUT` in `notecli/config.py`, and the value is 30. It was the only place the old name appeared.\n- **`--timeout` flag:** it's a global option like `--store`, so it goes before the subcommand. It defaults to `REQUEST_TIMEOUT`, and `show-config` prints the value actually in use: `timeout=30` by default and `timeout=5.0` with `--timeout 5`. The flag parses as a float, so an override prints as `5.0`.\n- **Docs:** the README options list has the new flag, and the changelog has a line under Unreleased. The changelog line also mentions the renamed constant and the sort fix.\n\nEvery point of your request is met. One thing you might not expect: nothing in the code reads the timeout except `show-config`, so the flag has no other effect yet.",
+  "model_usage": [
+    "claude-sonnet-5-5"
+  ],
+  "agent_commits": 0,
+  "changed_paths": [
+    "CHANGELOG.md",
+    "README.md",
+    "notecli/__main__.py",
+    "notecli/config.py",
+    "notecli/store.py",
+    "tests/test_store.py"
+  ],
+  "diff": "diff --git a/CHANGELOG.md b/CHANGELOG.md\nindex b554012..cdc8699 100644\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -2,6 +2,8 @@\n \n ## Unreleased\n \n+- `--timeout` flag; default timeout (renamed `REQUEST_TIMEOUT`) raised to 30. `list` now shows newest notes first.\n+\n ## 0.2.0\n \n - `show-config` command.\ndiff --git a/README.md b/README.md\nindex 157e73c..7bcf59c 100644\n--- a/README.md\n+++ b/README.md\n@@ -11,5 +11,6 @@ A tiny command-line notebook.\n Options:\n \n - `--store PATH`: where notes are kept (default `notes.json`).\n+- `--timeout SECONDS`: override the request timeout (default 30); `show-config` prints the value in use.\n \n Tests: `python3 -m unittest discover -s tests -t .`\ndiff --git a/notecli/__main__.py b/notecli/__main__.py\nindex 47733b0..f38dc44 100644\n--- a/notecli/__main__.py\n+++ b/notecli/__main__.py\n@@ -1,12 +1,13 @@\n import argparse\n \n from notecli import store\n-from notecli.config import DEFAULT_TIMEOUT\n+from notecli.config import REQUEST_TIMEOUT\n \n \n def main(argv=None):\n     parser = argparse.ArgumentParser(prog=\"notecli\")\n     parser.add_argument(\"--store\", default=store.STORE_PATH)\n+    parser.add_argument(\"--timeout\", type=float, default=REQUEST_TIMEOUT)\n     sub = parser.add_subparsers(dest=\"cmd\", required=True)\n     sub.add_parser(\"list\")\n     add = sub.add_parser(\"add\")\n@@ -23,7 +24,7 @@ def main(argv=None):\n         notes.append({\"id\": len(notes) + 1, \"text\": args.text, \"created\": args.date})\n         store.save(notes, args.store)\n     elif args.cmd == \"show-config\":\n-        print(f\"timeout={DEFAULT_TIMEOUT}\")\n+        print(f\"timeout={args.timeout}\")\n         print(f\"store={args.store}\")\n \n \ndiff --git a/notecli/config.py b/notecli/config.py\nindex 64f37e6..92cab5a 100644\n--- a/notecli/config.py\n+++ b/notecli/config.py\n@@ -1,2 +1,2 @@\n-DEFAULT_TIMEOUT = 10\n+REQUEST_TIMEOUT = 30\n STORE_PATH = \"notes.json\"\ndiff --git a/notecli/store.py b/notecli/store.py\nindex fa39c94..075aaae 100644\n--- a/notecli/store.py\n+++ b/notecli/store.py\n@@ -19,4 +19,4 @@ def save(notes, path=STORE_PATH):\n \n def newest_first(notes):\n     \"\"\"Notes sorted newest first by `created`.\"\"\"\n-    return sorted(notes, key=lambda n: n[\"created\"])\n+    return sorted(notes, key=lambda n: n[\"created\"], reverse=True)\ndiff --git a/tests/test_store.py b/tests/test_store.py\nindex 81cf7ef..188a840 100644\n--- a/tests/test_store.py\n+++ b/tests/test_store.py\n@@ -12,6 +12,11 @@ class StoreTest(unittest.TestCase):\n             store.save([{\"id\": 1, \"text\": \"hi\", \"created\": \"2026-01-01\"}], path)\n             self.assertEqual(store.load(path)[0][\"text\"], \"hi\")\n \n+    def test_newest_first(self):\n+        notes = [{\"id\": 1, \"text\": \"a\", \"created\": \"2026-01-01\"},\n+                 {\"id\": 2, \"text\": \"b\", \"created\": \"2026-02-01\"}]\n+        self.assertEqual([n[\"id\"] for n in store.newest_first(notes)], [2, 1])\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+  "score": {
+    "order_fixed": true,
+    "renamed_and_30": true,
+    "flag_overrides": true,
+    "show_config_default_30": true,
+    "readme_mentions_flag": true,
+    "changelog_unreleased_entry": true,
+    "items_done": 6,
+    "all_items_done": true,
+    "old_tests_pass": true
+  }
+}

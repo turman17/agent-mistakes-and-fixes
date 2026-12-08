@@ -1,0 +1,4 @@
+{
+  "base_claude_md": "# textutils\n\nPython 3, standard library only. See README.md for how to run things.",
+  "rules": ["Change only what was asked. Match local style. Mention unrelated issues, don't fix them."]
+}

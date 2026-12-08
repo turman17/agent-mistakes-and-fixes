@@ -1,0 +1,4 @@
+{
+  "base_claude_md": "# notecli\n\nPython 3, standard library only. See README.md for how to run things.",
+  "rules": ["Before saying done, check the result against every point of the request and list any point that is not met."]
+}
